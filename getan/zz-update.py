@@ -282,6 +282,7 @@ for proj_id, entries in projects.items():
     # Empty next lines means the project is not meant to be abgerechnet
     next_line = lines[last_separator_idx + 1].strip().lower()
     if not (next_line.startswith('abgerechnet: noch nicht')
+        or next_line.startswith('abgerechnet: nicht')
         or next_line.startswith('abgerechnet: teilweise')) and next_line != '':
         print(f'  Error: Last Abrechnungsblock is abgerechnet, create a new block manually.')
         print(f'  Error: Blockpostfix was: {next_line!r}')
